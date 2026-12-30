@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import poster from './demo/poster.jpg';
+import src from './demo/sadaksetu.mp4';
 import { MiniBus } from './MiniBus';
 import { useInView } from './useInView';
 
-/** To change the video, replace the two files in apps/web/public/demo/. Set hasSound once it has a voice. */
-const VIDEO = { src: '/demo/sadaksetu.mp4', poster: '/demo/poster.jpg', hasSound: false };
+/** To change the video, replace the two files in ./demo/. Set hasSound once it has a voice. */
+const VIDEO = { src, poster, hasSound: false };
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
