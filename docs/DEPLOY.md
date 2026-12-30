@@ -36,3 +36,17 @@ To test the Cloudflare version on your laptop, without an account: `npm run dev:
 ## Custom domain
 
 The site also runs at https://sadak-setu.duckdns.org. To set up a DuckDNS name: `vercel domains add <name> <project>`, put Vercel's IP address in the "current ip" box on duckdns.org, then run `vercel certs issue <name>` if the browser still says "Not secure". DuckDNS can be slow to get a certificate.
+
+## On your own server, with Docker
+
+One container runs the website and the API together. Nothing else is needed.
+
+```bash
+docker build -t sadaksetu .
+```
+
+```bash
+docker run -p 8787:8787 -v sadaksetu:/data sadaksetu
+```
+
+Open http://localhost:8787. Rides are kept in the `sadaksetu` volume. Phone sensors need HTTPS, so put it behind an HTTPS address for real rides.
