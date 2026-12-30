@@ -25,7 +25,7 @@ npm run dev
 
 Open http://localhost:5173.
 
-To run it the way it is hosted, in one process on http://localhost:8787:
+To run the whole app in one process on http://localhost:8787:
 
 ```bash
 npm run build
@@ -33,6 +33,8 @@ npm start
 ```
 
 **On a phone:** sensors need HTTPS, so use the live link. For an Android phone on a USB cable, open `chrome://inspect` on the laptop, forward port 5173, and open `localhost:5173` on the phone.
+
+Hosting: website on Vercel, server on Cloudflare. See [how to deploy](docs/DEPLOY.md).
 
 ## Built with
 

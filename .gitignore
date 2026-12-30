@@ -10,3 +10,5 @@ __pycache__/
 *.pt
 .DS_Store
 *.log
+.wrangler/
+.vercel/

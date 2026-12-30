@@ -9,8 +9,11 @@ export interface RoadData {
   offline: boolean;
 }
 
+/** Empty on a laptop (same address). On Vercel it is the Cloudflare address. */
+const API = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
 async function getJson<T>(path: string, schema: z.ZodType<T>): Promise<T> {
-  const response = await fetch(path);
+  const response = await fetch(API + path);
   if (!response.ok) throw new Error(`${path} answered ${response.status}`);
   return schema.parse(await response.json());
 }
@@ -34,7 +37,7 @@ export type SendResult = 'stored' | 'retry' | 'rejected';
 /** 'rejected' means the server will never accept this batch, so do not send it again. */
 export async function sendRide(batch: RideBatch): Promise<{ status: SendResult; result?: RideResult }> {
   try {
-    const response = await fetch('/api/rides', {
+    const response = await fetch(`${API}/api/rides`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(batch),
@@ -48,7 +51,7 @@ export async function sendRide(batch: RideBatch): Promise<{ status: SendResult; 
 
 /** Calls onUpdate for every new defect on the server. Returns a function that stops listening. */
 export function listenLive(onUpdate: (update: LiveUpdate) => void): () => void {
-  const source = new EventSource('/api/live');
+  const source = new EventSource(`${API}/api/live`);
   source.addEventListener('update', (event) => {
     const parsed = LiveUpdate.safeParse(JSON.parse((event as MessageEvent<string>).data));
     if (parsed.success) onUpdate(parsed.data);

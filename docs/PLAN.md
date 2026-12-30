@@ -40,7 +40,7 @@ Say clearly what is simulated. Judges trust teams that do.
 
 | Time | Yash | Tanmay | Abhishek | Siddhesh |
 | --- | --- | --- | --- | --- |
-| Morning | Deploy the scaffold, then #1 | #5, then #4 | #7 | Collect photos for #9 |
+| Morning | Deploy ([steps](DEPLOY.md)), then #1 | #5, then #4 | #7 | Collect photos for #9 |
 | Afternoon | #3, #2 | #4, #6 | #8 | #9, test each PR |
 | **5 PM: last merge** | Fix only bugs | Fix only bugs | Fix only bugs | #10, full test |
 | 7 PM | Record the demo video together | | | |
