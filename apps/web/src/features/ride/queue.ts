@@ -1,4 +1,5 @@
 import type { RideBatch } from '@sadaksetu/core';
+import { type IDBPDatabase, openDB } from 'idb';
 import type { SendResult } from '../../lib/api';
 
 export interface RideQueue {
@@ -15,11 +16,41 @@ export interface RideQueueOptions {
   dbName?: string;
 }
 
-/** STUB, issue #3 (Yash). Store batches in IndexedDB with the `idb` package. */
-export function createRideQueue(_options: RideQueueOptions): RideQueue {
-  return {
-    add: async () => {},
-    flush: async () => {},
-    pending: async () => 0,
+const BATCHES = 'batches';
+
+export function createRideQueue({ send, dbName = 'sadaksetu-rides' }: RideQueueOptions): RideQueue {
+  let opening: Promise<IDBPDatabase> | null = null;
+  const open = () =>
+    (opening ??= openDB(dbName, 1, {
+      // Keys count up, so reading in key order is oldest first.
+      upgrade: (db) => void db.createObjectStore(BATCHES, { autoIncrement: true }),
+    }));
+
+  let sending: Promise<void> | null = null;
+  const sendAll = async () => {
+    const db = await open();
+    for (let cursorKey = await firstKey(db); cursorKey !== undefined; cursorKey = await firstKey(db)) {
+      const result = await send((await db.get(BATCHES, cursorKey)) as RideBatch);
+      if (result === 'retry') return;
+      if (result === 'rejected') console.error('The server refused a ride batch, so it was dropped');
+      await db.delete(BATCHES, cursorKey);
+    }
   };
+
+  return {
+    async add(batch) {
+      await (await open()).add(BATCHES, batch);
+    },
+    flush() {
+      sending ??= sendAll().finally(() => (sending = null));
+      return sending;
+    },
+    async pending() {
+      return (await open()).count(BATCHES);
+    },
+  };
+}
+
+async function firstKey(db: IDBPDatabase): Promise<IDBValidKey | undefined> {
+  return (await db.getAllKeys(BATCHES, undefined, 1))[0];
 }
