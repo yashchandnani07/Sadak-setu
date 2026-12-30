@@ -1,11 +1,23 @@
-import { Link } from 'react-router';
+import { Architecture } from './Architecture';
+import { Compare } from './Compare';
+import { DemoVideo } from './DemoVideo';
+import { Finish } from './Finish';
+import { Footer } from './Footer';
+import { Hero } from './Hero';
+import { WhyItMatters } from './WhyItMatters';
 
-/** STUB, issue #7 (Abhishek). */
 export default function HomePage() {
   return (
-    <main className="page">
-      <h1>Every ride becomes a road check</h1>
-      <Link className="button button-main" to="/ride">Start a ride</Link>
-    </main>
+    <div className="home">
+      <main>
+        <Hero />
+        <DemoVideo />
+        <Architecture />
+        <WhyItMatters />
+        <Compare />
+        <Finish />
+      </main>
+      <Footer />
+    </div>
   );
 }
