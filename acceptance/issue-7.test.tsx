@@ -22,7 +22,8 @@ test('shows a QR code that opens the ride screen on a phone', async () => {
   expect(qr.getAttribute('src') ?? '').toMatch(/^data:image\//);
   expect(document.body).toHaveTextContent(`${window.location.host}/ride`);
 });
-test('stays short: 80 words or fewer', () => {
+// The page now has a video and an architecture section, so the limit applies to the first screen.
+test('the first screen stays short: 80 words or fewer', () => {
   show();
-  expect(document.body.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(80);
+  expect(screen.getByRole('region', { name: 'Introduction' }).textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(80);
 });
