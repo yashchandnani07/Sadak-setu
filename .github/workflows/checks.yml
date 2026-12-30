@@ -1,38 +1,20 @@
+# Run by hand only. GitHub was not starting any machine for this repository, which left every
+# commit with a yellow dot. The automatic checks now run on Vercel (see scripts/ci.mjs).
 name: checks
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      BRANCH: ${{ github.head_ref }}
-      SHARED: ${{ contains(github.event.pull_request.labels.*.name, 'shared-change') }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
-      - run: npm ci --no-audit --no-fund
-      - name: Locked files are untouched
-        if: github.event_name == 'pull_request' && env.SHARED != 'true'
-        run: |
-          changed=$(git diff --name-only origin/main...HEAD -- acceptance scripts .github vitest.config.ts tsconfig.json package.json package-lock.json packages/core/src/contracts.ts)
-          if [ -n "$changed" ]; then echo "::error::Locked files changed: $changed"; exit 1; fi
-      - name: Verify the issue named in the branch
-        if: github.event_name == 'pull_request' && env.SHARED != 'true'
-        run: |
-          if ! [[ "$BRANCH" =~ ^issue-([0-9]+)- ]]; then
-            echo "::error::Name the branch issue-<number>-<short-name>, for example issue-5-speed-breakers"; exit 1
-          fi
-          issue="${BASH_REMATCH[1]}"
-          git checkout origin/main -- acceptance scripts vitest.config.ts
-          npm run verify -- "$issue"
-      - name: Basic checks
-        if: github.event_name == 'push' || env.SHARED == 'true'
-        run: npm run typecheck && npm test && npm run build
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: node scripts/ci.mjs
+        env:
+          BRANCH: ${{ github.ref_name }}
