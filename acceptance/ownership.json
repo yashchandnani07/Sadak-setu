@@ -1,0 +1,12 @@
+{
+  "1": { "owner": "Yash", "paths": ["apps/api/", "packages/core/src/fusion/"] },
+  "2": { "owner": "Yash", "paths": ["apps/web/src/features/map/"] },
+  "3": { "owner": "Yash", "paths": ["apps/web/src/features/ride/"] },
+  "4": { "owner": "Tanmay", "paths": ["apps/web/src/features/vision/", "apps/web/public/models/", "ml/export/"] },
+  "5": { "owner": "Tanmay", "paths": ["packages/core/src/vibration/"] },
+  "6": { "owner": "Tanmay", "paths": ["packages/core/src/planner/"] },
+  "7": { "owner": "Abhishek", "paths": ["apps/web/src/features/home/"] },
+  "8": { "owner": "Abhishek", "paths": ["apps/web/src/features/workorder/"] },
+  "9": { "owner": "Siddhesh", "paths": ["ml/evaluation/"] },
+  "10": { "owner": "Siddhesh", "paths": ["docs/testing/", "docs/submission/", "README.md"] }
+}

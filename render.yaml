@@ -1,0 +1,13 @@
+# Free hosting on render.com: New > Blueprint > pick this repo.
+# The free plan sleeps after 15 idle minutes and forgets uploaded rides on restart.
+# The demo road is loaded again at every start. Open the site a minute before a demo.
+services:
+  - type: web
+    name: sadaksetu
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
