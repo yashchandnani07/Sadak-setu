@@ -19,7 +19,7 @@ It is for the Incursion 2027 hackathon. The judges score functionality, innovati
    - `npm run verify -- <issue number>` ends with "All automatic checks passed".
    - Every manual step in the issue has been done.
    - Your human has tried it in a browser or on a phone and has told you, in their own words, that it works. Ask them, then wait. Silence is not a yes.
-5. **Do not cheat the checks.** No skipped tests, no special cases that only satisfy a test, no typed-in results, no claiming you tested something you did not. CI runs the original tests from `main`, so it will show. If a test looks wrong, say so and stop.
+5. **Do not cheat the checks.** No skipped tests, no special cases that only satisfy a test, no typed-in results, no claiming you tested something you did not. The automatic check on Vercel runs the original tests from `main`, so it will show. If a test looks wrong, say so and stop.
 6. **Be honest in the product.** Anything simulated is labelled "Demo data". Never invent accuracy numbers, and call cost figures estimates.
 7. **Camera photos never leave the phone.** Do not upload or log them.
 8. **No secrets in the repo.** Nothing here needs an API key.

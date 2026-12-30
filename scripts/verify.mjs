@@ -2,7 +2,7 @@
 /**
  * npm run verify -- 5
  * Runs every automatic check for one issue. Exit code 0 means they all passed.
- * This file and acceptance/ are locked. CI runs the copies from main, not yours.
+ * This file and acceptance/ are locked. CI (scripts/ci.mjs) runs the copies from main, not yours.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -20,7 +20,10 @@ const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('
 
 function changedFiles() {
   const base = git('merge-base', 'HEAD', 'origin/main')[0];
-  return [...new Set([...git('diff', '--name-only', base), ...git('ls-files', '--others', '--exclude-standard')])];
+  // A file that is identical to main's copy was not changed by this branch.
+  const notOnMain = new Set(git('diff', '--name-only', 'origin/main'));
+  const edited = git('diff', '--name-only', base).filter((file) => notOnMain.has(file));
+  return [...new Set([...edited, ...git('ls-files', '--others', '--exclude-standard')])];
 }
 
 function checkScope() {
