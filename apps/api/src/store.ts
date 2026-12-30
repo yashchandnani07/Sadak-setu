@@ -15,6 +15,7 @@ export class Store {
   ) {
     sql.query('CREATE TABLE IF NOT EXISTS defects (id TEXT PRIMARY KEY, body TEXT NOT NULL)');
     sql.query('CREATE TABLE IF NOT EXISTS batches (id TEXT PRIMARY KEY, received_at TEXT NOT NULL)');
+    sql.query('CREATE TABLE IF NOT EXISTS sightings (defect_id TEXT, ride_id TEXT, PRIMARY KEY (defect_id, ride_id))');
     if (seed && this.defects().length === 0) this.transaction(() => demoDefects.forEach((d) => this.saveDefect(d)));
   }
 
@@ -36,6 +37,16 @@ export class Store {
       'INSERT OR IGNORE INTO batches (id, received_at) VALUES (?, ?) RETURNING id',
       batchId,
       receivedAt.toISOString(),
+    );
+    return added.length === 1;
+  }
+
+  /** Returns false when this ride had already seen this defect, so one ride counts as one pass. */
+  markSeen(defectId: string, rideId: string): boolean {
+    const added = this.sql.query(
+      'INSERT OR IGNORE INTO sightings (defect_id, ride_id) VALUES (?, ?) RETURNING ride_id',
+      defectId,
+      rideId,
     );
     return added.length === 1;
   }
