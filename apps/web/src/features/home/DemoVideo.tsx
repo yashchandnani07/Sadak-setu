@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MiniBus } from './MiniBus';
 import { useInView } from './useInView';
 
 /** To change the video, replace the two files in apps/web/public/demo/. Set hasSound once it has a voice. */
@@ -67,11 +68,7 @@ export function DemoVideo() {
               type="range" min={0} max={length || 1} step={0.05} value={time} aria-label="Position in the video"
               aria-valuetext={`${clock(time)} of ${clock(length)}`} onChange={(e) => seek(Number(e.target.value))}
             />
-            <svg className="film-bus" viewBox="0 0 46 30" aria-hidden="true">
-              <path className="b" d="M4 3h34q6 0 6 7v13H2V6q0-3 2-3Z" />
-              <path className="w" d="M7 7h7v7H7ZM17 7h7v7h-7ZM27 7h12q2 0 2 3v4H27Z" />
-              <circle cx="12" cy="24" r="5" /><circle cx="34" cy="24" r="5" />
-            </svg>
+            <MiniBus className="film-bus" />
           </div>
           <span className="film-time">{clock(time)} / {clock(length)}</span>
           {VIDEO.hasSound && (
