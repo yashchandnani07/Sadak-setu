@@ -1,0 +1,24 @@
+/* SKELETON: layout only, so the screen can be used and tested. The real design replaces this file. */
+.map-page { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: calc(100dvh - 56px); }
+.map-area { position: relative; }
+.map-canvas { position: absolute; inset: 0; }
+.map-panel { overflow-y: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+.map-badge { position: absolute; top: 8px; left: 8px; background: var(--card); }
+.map-news { position: absolute; top: 44px; left: 8px; padding: 4px 8px; background: var(--card); }
+.map-news:empty { display: none; }
+
+.budget input { width: 100%; height: var(--tap); }
+.fix-list { margin: 0; padding: 0; list-style: none; }
+.fix-list button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: var(--tap); font: inherit; text-align: left; }
+.fix-list strong, .fix-list .muted { display: block; }
+
+.selected-card { position: absolute; left: 8px; right: 8px; bottom: 32px; max-width: 400px; padding: 12px; background: var(--card); }
+.selected-head { display: flex; gap: 12px; }
+.close { width: 44px; height: 44px; margin-left: auto; flex: none; font: inherit; }
+
+.live-pin { width: 24px; height: 24px; border-radius: 50%; background: var(--poor); border: 3px solid #fff; }
+
+@media (max-width: 860px) {
+  .map-page { display: block; height: auto; }
+  .map-area { height: 60dvh; }
+}
