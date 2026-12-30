@@ -1,6 +1,7 @@
 import { Architecture } from './Architecture';
 import { Compare } from './Compare';
 import { DemoVideo } from './DemoVideo';
+import { ExplainerVideo } from './ExplainerVideo';
 import { Finish } from './Finish';
 import { Footer } from './Footer';
 import { Hero } from './Hero';
@@ -12,6 +13,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <DemoVideo />
+        <ExplainerVideo />
         <Architecture />
         <WhyItMatters />
         <Compare />
