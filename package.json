@@ -15,7 +15,8 @@
     "start": "npm run start -w apps/api",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project unit",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "deploy:api": "npm run deploy -w apps/api"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

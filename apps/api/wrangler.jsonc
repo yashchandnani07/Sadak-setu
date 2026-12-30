@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers, free plan. Deploy with: npm run deploy:api
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sadaksetu-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [{ "name": "ROAD", "class_name": "Road" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Road"] }]
+}

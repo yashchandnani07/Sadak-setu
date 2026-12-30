@@ -1,7 +1,7 @@
 # Architecture
 
 ```
- PHONE (web app in the browser)                 SERVER (one Node process)          CITY OFFICE (same web app)
+ PHONE (web app in the browser)                 SERVER (Cloudflare)               CITY OFFICE (same web app)
  ┌───────────────────────────────┐              ┌──────────────────────────┐       ┌────────────────────────┐
  │ camera ─► YOLO model ─► boxes │              │ check the data           │       │ map with live pins     │
  │ motion ─► jolt detector ─► hit│ ─ RideBatch ►│ compare both sensors     │─ SSE ►│ Fix first list         │
@@ -19,7 +19,8 @@
 | APK later | Trusted Web Activity, made with PWABuilder or Bubblewrap | Wraps the live site. No code is rewritten. |
 | Pothole model | YOLO in ONNX format, run in the browser by `onnxruntime-web` | No GPU server to pay for, works offline, and photos never leave the phone. |
 | Jolt detector | Rule with an adaptive noise floor, ported from Dear Gormint (MIT) | Explainable, tiny, needs no training data. It is not machine learning. |
-| Server | Hono on Node, SQLite built into Node | One language, one process, one deploy. Nothing to install. |
+| Server | Hono, on Cloudflare Workers (free) as one Durable Object with SQLite. On a laptop the same code runs on Node | One database and one list of live listeners, so updates always arrive. Nothing to install. |
+| Website hosting | Vercel, static files | See [DEPLOY.md](DEPLOY.md). |
 | Live updates | Server-sent events | One-way is all we need, and it reconnects by itself. |
 | Map | MapLibre with OpenFreeMap tiles | Free, no API key. |
 | Shared code | `packages/core`, checked with Zod | Phone, server and map use the same types and the same scoring. |
@@ -33,7 +34,7 @@ Be ready for a judge to ask.
 | Detection on the server | Detection on the phone | Better privacy, no GPU cost, works without signal. |
 | Blur faces and number plates | Photos are never uploaded | There is nothing to blur. |
 | FastAPI | Hono (TypeScript) | The same scoring code runs on the phone and the server. |
-| PostGIS | SQLite | One pilot route is 64 segments. All database code is in one file, `store.ts`, ready to swap. |
+| PostGIS | SQLite | One pilot route is 64 segments. All database code is in `store.ts`, ready to swap. |
 | OSRM map-matching, Kalman filter | Nearest 100 m segment, within 30 m | Enough for one route. Needed again for a whole city. |
 
 ## Rules both sides rely on
