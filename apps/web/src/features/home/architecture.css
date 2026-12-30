@@ -34,11 +34,11 @@
 @keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 6%, 94% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 
 /* ---- film ---- */
-.film { background: var(--navy); }
-.film-frame { display: flex; flex-direction: column; height: 100dvh; background: var(--navy); overflow: hidden; }
-.film video { width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 0; display: block; cursor: pointer; }
-.film-frame:fullscreen video { object-fit: contain; }
-.film-bar { flex: none; display: flex; align-items: center; gap: 18px; height: 84px; padding: 0 3.4vw; background: var(--navy); color: var(--cream); }
+.film-frame { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--navy); }
+.film video { width: 100%; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+.film-frame:fullscreen { justify-content: center; border-radius: 0; }
+.film-frame:fullscreen video { flex: 1; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+.film-bar { flex: none; display: flex; align-items: center; gap: 18px; height: 68px; padding: 0 14px; background: var(--navy); color: var(--cream); }
 .film-bar button { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border: 0; border-radius: 14px; background: none; color: inherit; cursor: pointer; }
 .film-bar button:first-child { background: var(--sun); color: var(--navy); }
 .film-bar button svg { width: 24px; fill: currentColor; }
@@ -62,8 +62,7 @@
 
 @media (max-width: 800px) {
   .plan { padding: 56px 12px; } .plan h2, .plan-key { padding: 0 8px; } .plan-map { max-height: none; }
-  .film-frame { height: auto; } .film-frame:fullscreen { height: 100%; } .film video { flex: none; aspect-ratio: 16 / 9; }
-  .film-bar { gap: 10px; padding: 0 12px; } .film-time { font-size: .85rem; }
+  .film-bar { gap: 10px; padding: 0 12px; } .film-time { display: none; }
   .finish { grid-template-columns: 1fr; padding: 48px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .plan * { animation: none !important; } .traveller { offset-distance: 50%; } }
