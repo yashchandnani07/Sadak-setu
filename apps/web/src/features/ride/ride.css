@@ -1,0 +1,6 @@
+/* SKELETON: layout only. The real design replaces this file. */
+.ride-count { font-size: 3rem; }
+.ride-trace { width: 100%; height: 80px; }
+.ride-camera { position: relative; }
+.ride-camera video { display: block; width: 100%; }
+.ride-box { position: absolute; border: 3px solid var(--poor); }
