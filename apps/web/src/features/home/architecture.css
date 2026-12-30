@@ -1,0 +1,69 @@
+.plan { background: var(--cream); color: var(--navy); min-height: 100dvh; padding: 7vh 3.4vw 5vh; display: grid; align-content: center; gap: 4vh; }
+.plan h2 { font: 400 clamp(1.7rem, min(3.3vw, 6vh), 4rem)/1.05 var(--display); max-width: 20em; text-wrap: balance; }
+.plan-map { display: block; width: 100%; max-height: 74vh; font-family: 'Mukta', sans-serif; }
+.zone rect { fill: var(--base); } .zone-sun rect { fill: var(--sun); } .zone-navy rect { fill: var(--navy); }
+.zone text { font: 400 23px var(--display); fill: var(--cream); } .zone-sun text { fill: var(--navy); }
+.stop rect { fill: #fffdf6; }
+.stop-icon { fill: var(--navy); }
+.stop-name { font-weight: 800; font-size: 20px; fill: var(--navy); } .stop-does { font-size: 16px; font-weight: 600; fill: #46557a; }
+.stop-mid { text-anchor: middle; font-size: 17px; }
+.stop-next rect { fill: #f6ecd2; stroke: var(--navy); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.way path { fill: none; }
+.way .way-base { stroke: #43506f; stroke-width: 30; stroke-linejoin: round; stroke-dasharray: 1; }
+.way .way-line { stroke: var(--cream); stroke-width: 3.5; stroke-dasharray: 13 11; }
+.way-ship .way-base { stroke: #d9cba6; stroke-width: 18; } .way-ship .way-line { stroke: var(--navy); stroke-width: 2.5; }
+.traveller path { fill: var(--alert); stroke: var(--cream); stroke-width: 3; } .traveller circle { fill: var(--cream); }
+.traveller { offset-rotate: 0deg; }
+.sign rect { fill: var(--cream); stroke: var(--navy); stroke-width: 3; } .sign text { text-anchor: middle; font-weight: 800; font-size: 17px; fill: var(--navy); }
+.plan-key { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.plan-key i { width: 30px; height: 18px; border: 2px dashed var(--navy); border-radius: 5px; }
+
+.zone, .stop, .sign, .way { visibility: hidden; }
+.plan-go :is(.zone, .stop, .sign, .way) { visibility: visible; }
+.plan-go .zone rect { transform-box: fill-box; transform-origin: 50% 100%; animation: zone-up .7s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+.plan-go .zone text { animation: show .3s linear calc(var(--d) + .35s) both; }
+.plan-go .stop { transform-box: fill-box; transform-origin: 0 50%; animation: stop-in .5s cubic-bezier(.2, 1.3, .4, 1) var(--d) both; }
+.plan-go .way-base { animation: draw .9s ease-in-out var(--d) both; }
+.plan-go .way-line { animation: show .3s linear calc(var(--d) + .8s) both, flow .8s linear infinite; }
+.plan-go .traveller { animation: travel 3.6s linear calc(var(--d) + 1s + var(--n) * 1.8s) infinite backwards; }
+@keyframes zone-up { from { transform: scaleY(0); } }
+@keyframes stop-in { from { transform: scale(.7); opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes show { from { opacity: 0; } }
+@keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 6%, 94% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+/* ---- film ---- */
+.film { background: var(--navy); }
+.film-frame { display: flex; flex-direction: column; height: 100dvh; background: var(--navy); overflow: hidden; }
+.film video { width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 0; display: block; cursor: pointer; }
+.film-frame:fullscreen video { object-fit: contain; }
+.film-bar { flex: none; display: flex; align-items: center; gap: 18px; height: 84px; padding: 0 3.4vw; background: var(--navy); color: var(--cream); }
+.film-bar button { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border: 0; border-radius: 14px; background: none; color: inherit; cursor: pointer; }
+.film-bar button:first-child { background: var(--sun); color: var(--navy); }
+.film-bar button svg { width: 24px; fill: currentColor; }
+.film-bar :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.film-time { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film-road { position: relative; flex: 1; height: 52px; }
+.film-road::before, .film-road::after { content: ''; position: absolute; left: 0; top: 33px; height: 5px; }
+.film-road::before { width: 100%; background: repeating-linear-gradient(90deg, #5b6c94 0 18px, transparent 18px 30px); }
+.film-road::after { width: calc(var(--at) * 100%); background: var(--sun); }
+.film-road input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.film-road:has(input:focus-visible) { outline: 3px solid var(--sun); outline-offset: 3px; }
+.film-bus { position: absolute; width: 46px; top: 5px; left: calc(var(--at) * (100% - 46px)); pointer-events: none; }
+.film-bus .b { fill: var(--sun); } .film-bus .w { fill: var(--navy); } .film-bus circle { fill: var(--navy); stroke: var(--cream); stroke-width: 2.5; }
+
+/* ---- end: three steps and the QR code ---- */
+.finish { background: var(--sun); color: var(--navy); display: grid; grid-template-columns: 1fr auto; gap: 5vw; align-items: center; padding: 8vh 3.4vw; }
+.finish ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; font: 400 clamp(1.5rem, 3vw, 3.4rem)/1.1 var(--display); }
+.finish figure { margin: 0; display: grid; gap: 8px; justify-items: center; font-weight: 800; }
+.finish img { width: clamp(170px, 17vw, 260px); height: auto; border-radius: 20px; }
+.finish small { font-weight: 600; font-size: 1rem; }
+
+@media (max-width: 800px) {
+  .plan { padding: 56px 12px; } .plan h2, .plan-key { padding: 0 8px; } .plan-map { max-height: none; }
+  .film-frame { height: auto; } .film-frame:fullscreen { height: 100%; } .film video { flex: none; aspect-ratio: 16 / 9; }
+  .film-bar { gap: 10px; padding: 0 12px; } .film-time { font-size: .85rem; }
+  .finish { grid-template-columns: 1fr; padding: 48px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .plan * { animation: none !important; } .traveller { offset-distance: 50%; } }
