@@ -15,13 +15,18 @@ export interface DetectorConfig {
   minJerk: number;
   noiseMultiplier: number;
   refractorySeconds: number;
+  /** Longer pause after a speed breaker, so the far side of the hump is not a second event. */
+  speedBreakerPauseSeconds: number;
   minSpeed: number;
   maxLocationAge: number;
   /** How much signal around the peak goes to classifyImpact, in seconds each side. */
   windowSeconds: number;
 }
 
-/** The original thresholds, tuned by the author for a phone mounted on a motorcycle. */
+/**
+ * The original thresholds, tuned by the author for a phone mounted on a motorcycle.
+ * `speedBreakerPauseSeconds` is our addition.
+ */
 export const BIKE_CONFIG: DetectorConfig = {
   calibrationSeconds: 3,
   smoothing: 0.35,
@@ -29,6 +34,7 @@ export const BIKE_CONFIG: DetectorConfig = {
   minJerk: 55,
   noiseMultiplier: 5,
   refractorySeconds: 0.65,
+  speedBreakerPauseSeconds: 1.2,
   minSpeed: 1.5,
   maxLocationAge: 5,
   windowSeconds: 0.6,
@@ -71,7 +77,7 @@ interface Pending {
 export class VibrationDetector {
   private previousT: number | null = null;
   private filtered = 0;
-  private lastEventT = -Infinity;
+  private quietUntil = -Infinity;
   private readonly accelNoise = new NoiseEstimate();
   private readonly jerkNoise = new NoiseEstimate();
   private recent: MotionSample[] = [];
@@ -104,6 +110,8 @@ export class VibrationDetector {
     if (!p || now - p.t < this.config.windowSeconds) return null;
     this.pending = null;
     const window = this.recent.filter((s) => Math.abs(s.t - p.t) <= this.config.windowSeconds);
+    const kind = classifyImpact(window);
+    if (kind === 'speed_breaker') this.quietUntil = p.t + this.config.speedBreakerPauseSeconds;
     this.count += 1;
     return {
       id: `${this.idPrefix}-${this.count}`,
@@ -112,7 +120,7 @@ export class VibrationDetector {
       lng: p.location?.lng ?? null,
       speed: p.location?.speed ?? null,
       score: p.score,
-      kind: classifyImpact(window),
+      kind,
     };
   }
 
@@ -138,7 +146,7 @@ export class VibrationDetector {
     const accelLimit = Math.max(c.minAcceleration, this.accelNoise.threshold(c.noiseMultiplier));
     const jerkLimit = Math.max(c.minJerk, this.jerkNoise.threshold(c.noiseMultiplier));
     const calibrating = sample.t < c.calibrationSeconds;
-    const tooSoon = sample.t - this.lastEventT < c.refractorySeconds;
+    const tooSoon = sample.t < this.quietUntil;
     const stationary = location?.speed != null && location.speed < c.minSpeed;
 
     const isJolt = !calibrating && !tooSoon && !stationary && accel >= accelLimit && jerk >= jerkLimit;
@@ -150,7 +158,7 @@ export class VibrationDetector {
       return;
     }
 
-    this.lastEventT = sample.t;
+    this.quietUntil = sample.t + c.refractorySeconds;
     const raw = 25 * (accel / accelLimit) + 20 * (jerk / jerkLimit);
     const fresh = location && Math.abs(sample.t - location.t) <= c.maxLocationAge ? location : null;
     this.pending = {
