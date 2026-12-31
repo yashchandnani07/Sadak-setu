@@ -1,0 +1,14 @@
+{
+  "file": "road-damage-v1.onnx",
+  "inputSize": 416,
+  "minConfidence": 0.25,
+  "classes": ["Longitudinal Crack", "Transverse Crack", "Alligator Crack", "Potholes"],
+  "classMap": ["crack", "crack", "crack", "pothole"],
+  "source": "https://github.com/oracl4/RoadDamageDetection",
+  "sourceCommit": "c0e8b7c35b22f27273ef8625111a7cd63e3c9359",
+  "sourceFile": "models/YOLOv8_Small_RDD.pt",
+  "architecture": "YOLOv8s with 8-bit convolutions, made with ml/export/export.py",
+  "trainedOn": "RDD2022 road damage photos, Japan and India",
+  "license": "AGPL-3.0 (Ultralytics YOLOv8). The source repository has no licence file of its own.",
+  "accuracy": "The author reports 0.524 average precision for potholes at 640 px. We run it at 416 px. Our own small check is in ml/export/README.md."
+}

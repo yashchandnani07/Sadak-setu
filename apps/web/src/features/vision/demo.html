@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pothole camera test</title>
+    <style>
+      body { max-width: 720px; margin: 0 auto; padding: 16px; font: 18px/1.5 system-ui, sans-serif; color: #16213e; background: #fbfaf6; }
+      figure { margin: 24px 0; }
+      canvas { display: block; width: 100%; border-radius: 8px; }
+      input { font-size: 18px; }
+    </style>
+  </head>
+  <body>
+    <h1>Pothole camera test</h1>
+    <p id="status" role="status">Loading the model…</p>
+    <input id="photos" type="file" accept="image/*" multiple disabled aria-label="Choose road photos" />
+    <p>Photos stay on this device. Red is a pothole, blue is a crack.</p>
+    <div id="results"></div>
+
+    <script type="module">
+      import { createVision } from './vision.ts';
+
+      const status = document.getElementById('status');
+      const photos = document.getElementById('photos');
+      const results = document.getElementById('results');
+      const colours = { pothole: '#d62828', crack: '#1d5fd1' };
+
+      const vision = await createVision();
+      status.textContent = vision.ready ? 'Ready. Choose some road photos.' : 'The model is not available.';
+      photos.disabled = !vision.ready;
+
+      photos.addEventListener('change', async () => {
+        const files = [...photos.files];
+        photos.disabled = true;
+        results.replaceChildren();
+        for (const [index, file] of files.entries()) {
+          status.textContent = `Checking photo ${index + 1} of ${files.length}…`;
+          try {
+            await check(file);
+          } catch {
+            results.append(`Could not open ${file.name}.`);
+          }
+        }
+        status.textContent = `Done. ${files.length} checked.`;
+        photos.value = '';
+        photos.disabled = false;
+      });
+
+      async function check(file) {
+        const frame = await createImageBitmap(file);
+        const began = performance.now();
+        const boxes = await vision.detect(frame);
+        const seconds = (performance.now() - began) / 1000;
+
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 1280 / Math.max(frame.width, frame.height));
+        canvas.width = frame.width * scale;
+        canvas.height = frame.height * scale;
+        const pen = canvas.getContext('2d');
+        pen.drawImage(frame, 0, 0, canvas.width, canvas.height);
+        frame.close();
+        pen.lineWidth = Math.max(2, canvas.width / 200);
+        pen.font = `bold ${Math.max(14, canvas.width / 30)}px system-ui`;
+        for (const { cls, confidence, x, y, w, h } of boxes) {
+          pen.strokeStyle = pen.fillStyle = colours[cls];
+          pen.strokeRect(x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height);
+          pen.fillText(`${cls} ${Math.round(confidence * 100)}%`, x * canvas.width, Math.max(20, y * canvas.height - 6));
+        }
+
+        const count = (cls) => boxes.filter((box) => box.cls === cls).length;
+        const caption = document.createElement('figcaption');
+        caption.textContent = `${file.name}: potholes ${count('pothole')}, cracks ${count('crack')}, ${seconds.toFixed(2)} seconds`;
+        const figure = document.createElement('figure');
+        figure.append(canvas, caption);
+        results.append(figure);
+      }
+    </script>
+  </body>
+</html>
