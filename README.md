@@ -10,6 +10,8 @@ Roads in our cities are repaired by who complains loudest, not by which road is 
 
 The model runs on the phone. Photos are never uploaded.
 
+DEMO VIDEO : https://drive.google.com/file/d/1Z5KxvDFzmY2R8R0IJx1SpsEGAtNu6jmA/view?usp=drivesdk
+
 > **Status:** in progress for Incursion 2027. The shared base works today. Features are being added in [the issues](https://github.com/yashchandnani07/Sadak-setu/issues). Road damage, contractors and costs in the demo are simulated.
 
 ## Run it
